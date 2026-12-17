@@ -1,89 +1,87 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import styles from "../../styles/Header.module.css";
+import { useEffect, useState } from "react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { CtaLink } from "@/components/ui/CtaLink";
+import { contact, nav } from "@/data/site";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ""} ${isMenuOpen ? styles.menuOpen : ""}`}>
-      <div className={styles.container}>
-        <div className={styles.logo}>
-          <a href="/" onClick={closeMenu}>
-            <span className={styles.octant}>Octant</span>
-            <span className={styles.dot}>.</span>
-          </a>
-        </div>
-        
-        {/* Desktop Nav */}
-        <nav className={styles.nav}>
-          <Link href="#sobre" className={styles.link}>Sobre</Link>
-          <Link href="#servicos" className={styles.link}>Serviços</Link>
-          <Link href="#diferenciais" className={styles.link}>Diferenciais</Link>
+    <header className="sticky top-0 z-50 border-b border-line-dark bg-ink">
+      <div className="container-x flex h-[72px] items-center justify-between gap-6">
+        <a href="#topo" aria-label="Octant Digital, voltar ao início" className="rounded-sm" onClick={close}>
+          <BrandLogo size={21} tag />
+        </a>
+
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex gap-8 text-sm">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="text-fog-300 transition-colors duration-200 ease-out hover:text-paper">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
-        
-        <div className={styles.actions}>
-          <a href="https://wa.me/5511949968105?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Octant!" target="_blank" rel="noopener noreferrer" className={styles.cta}>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            DESCUBRA JÁ!
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: "8px", verticalAlign: "middle" }}>
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-            </svg>
-          </a>
-          
-          {/* Hamburger Menu Button */}
-          <button 
-            className={`${styles.hamburger} ${isMenuOpen ? styles.active : ""}`} 
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
+
+        <div className="flex items-center gap-3">
+          <a
+            href={contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="header"
+            className="hidden min-h-11 items-center rounded-lg border border-paper/30 px-4 text-sm font-medium transition-colors duration-200 ease-out hover:border-signal sm:inline-flex"
           >
-            <span className={styles.line}></span>
-            <span className={styles.line}></span>
-            <span className={styles.line}></span>
+            Falar no WhatsApp
+          </a>
+          <button
+            type="button"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-paper/20 lg:hidden"
+            aria-expanded={open}
+            aria-controls="menu-mobile"
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 8h16M4 16h16" />}
+            </svg>
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay */}
-      <div className={`${styles.mobileMenu} ${isMenuOpen ? styles.mobileMenuOpen : ""}`}>
-        <nav className={styles.mobileNav}>
-          <Link href="#sobre" className={styles.mobileLink} onClick={closeMenu}>Sobre</Link>
-          <Link href="#servicos" className={styles.mobileLink} onClick={closeMenu}>Serviços</Link>
-          <Link href="#diferenciais" className={styles.mobileLink} onClick={closeMenu}>Diferenciais</Link>
-          <a href="https://wa.me/5511949968105?text=Ol%C3%A1%2C%20gostaria%20de%20falar%20com%20um%20especialista%20da%20Octant!" target="_blank" rel="noopener noreferrer" className={styles.mobileCta} onClick={closeMenu}>
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            DESCUBRA JÁ!
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ marginLeft: "8px", verticalAlign: "middle" }}>
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-            </svg>
-          </a>
-        </nav>
-      </div>
+      <nav
+        id="menu-mobile"
+        aria-label="Menu"
+        hidden={!open}
+        className="absolute inset-x-0 top-full border-b border-line-dark bg-ink lg:hidden"
+      >
+        <ul className="container-x flex flex-col py-4">
+          {nav.map((item) => (
+            <li key={item.href} className="border-b border-line-dark last:border-b-0">
+              <a href={item.href} className="flex min-h-[52px] items-center text-lg" onClick={close}>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="container-x pb-6">
+          <CtaLink href={contact.whatsappUrl} track="menu-mobile" className="w-full">
+            Agendar diagnóstico
+          </CtaLink>
+        </div>
+      </nav>
     </header>
   );
 }

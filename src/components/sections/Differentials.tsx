@@ -1,43 +1,31 @@
-import styles from "../../styles/Differentials.module.css";
-
-const features = [
-  {
-    title: "Estratégia Data-Driven",
-    description: "Transformamos dados brutos em inteligência de negócio. Nossas ações são fundamentadas em métricas concretas, garantindo que cada passo seja estratégico e justificável."
-  },
-  {
-    title: "Processos Ágeis",
-    description: "Unimos a mentalidade Lean à excelência técnica. Entregamos valor de forma contínua e iterativa sem perder qualidade, garantindo que o seu projeto evolua no ritmo que o mercado exige."
-  },
-  {
-    title: "Transparência na Entrega",
-    description: "Visibilidade total sobre o que está sendo feito e os resultados alcançados. Comunicação clara e sem letras miúdas, você acompanha cada etapa do processo através de dashboards e relatórios em tempo real."
-  }
-];
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { differentials } from "@/data/site";
 
 export function Differentials() {
   return (
-    <section id="diferenciais" className={styles.differentials}>
-      <div className={styles.container}>
-        <div className={styles.content}>
-          <div className={styles.textContent}>
-            <h2 className={styles.title}>Por que a Octant?</h2>
-            <p className={styles.subtitle}>
-              Substituímos a intuição por engenharia de dados. Nosso foco é a eficiência operacional e o crescimento sustentável, garantindo que cada investimento se transforme em resultado escalável para o seu negócio. Indo muito além de likes e visualizações. Valor no que realmente importa: lucratividade, processos inteligentes e o fortalecimento do valor da sua marca através da inovação.
-            </p>
-          </div>
-          <div className={styles.features}>
-            {features.map((item, index) => (
-              <div key={index} className={styles.featureItem}>
-                <div className={styles.check}>✓</div>
-                <div>
-                  <h4 className={styles.featureTitle}>{item.title}</h4>
-                  <p className={styles.featureDesc}>{item.description}</p>
-                </div>
+    <section id="diferenciais" aria-labelledby="diferenciais-title" className="border-t border-line-light bg-paper text-ink">
+      <div className="container-x section-y">
+        <SectionHeading
+          id="diferenciais-title"
+          tone="light"
+          label="Nossos diferenciais"
+          title="Estratégia com profundidade técnica. Execução com transparência."
+          lead="Não entregamos apenas tarefas: estruturamos uma operação que evolui junto com o negócio."
+        />
+        <ol className="grid gap-x-16 md:grid-cols-2">
+          {differentials.map((item, i) => (
+            <li key={item.title} data-reveal={i % 2} className="flex gap-6 border-t border-line-light py-7">
+              <span className="w-8 shrink-0 pt-1 font-mono text-label text-signal-ink">0{i + 1}</span>
+              <div>
+                <h3 className="mb-2 text-h3-sm font-medium">{item.title}</h3>
+                <p className="text-base leading-relaxed text-muted">{item.text}</p>
               </div>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ol>
+        <p data-reveal="" className="mt-14 max-w-[820px] text-h2-sm font-medium md:mt-20 md:text-h2">
+          Não é sobre fazer mais marketing. É sobre fazer o investimento gerar mais valor.
+        </p>
       </div>
     </section>
   );
