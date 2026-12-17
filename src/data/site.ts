@@ -17,7 +17,7 @@ export const contact = {
   whatsappUrl: whatsappUrl(),
   phoneLabel: "(11) 94996-8105",
   phoneE164: "+5511949968105",
-  email: "contato@octantdigital.com.br",
+  email: "stefan@octantdigital.com.br",
   domain: "octantdigital.com.br",
 };
 
