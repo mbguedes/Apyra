@@ -1,49 +1,43 @@
 import type { Config } from 'tailwindcss'
 
+// Tokens: ver DESIGN.md (seções 2, 3 e 5).
 export default <Config>{
-  content: [
-    './app/**/*.{vue,js,ts}',
-    './components/**/*.{vue,js,ts}',
-    './pages/**/*.{vue,js,ts}',
-  ],
+  content: ['./app/**/*.{vue,js,ts}'],
+  future: {
+    // hover: só em dispositivos com mouse (@media (hover:hover) and (pointer:fine))
+    hoverOnlyWhenSupported: true,
+  },
   theme: {
     extend: {
       colors: {
-        primary: '#D9FF2E',
-        bg: '#0B0E14',
-        card: '#1F2937',
+        ink: { DEFAULT: '#0F1C24', deep: '#0B151B', raised: '#16262F' },
+        paper: '#F2F0EA',
+        fog: { 200: '#D5DDE0', 300: '#B9C6CC', 400: '#8FA3AC', 500: '#7F939C' },
+        muted: '#44545C',
+        line: { dark: 'rgba(242, 240, 234, 0.10)', light: '#C9CFCB' },
+        signal: { DEFAULT: '#FF7A45', ink: '#C2410C', mark: '#D9541E' },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Geist', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
-      animation: {
-        'fade-in': 'fadeIn 0.8s ease-out forwards',
-        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-        'slide-in-left': 'slideInLeft 0.8s ease-out forwards',
-        'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-        'float': 'float 6s ease-in-out infinite',
+      fontSize: {
+        'display': ['80px', { lineHeight: '0.98', letterSpacing: '-0.035em' }],
+        'display-sm': ['44px', { lineHeight: '1.02', letterSpacing: '-0.03em' }],
+        'h2': ['48px', { lineHeight: '1.05', letterSpacing: '-0.03em' }],
+        'h2-sm': ['34px', { lineHeight: '1.1', letterSpacing: '-0.025em' }],
+        'h3': ['24px', { lineHeight: '1.25', letterSpacing: '-0.02em' }],
+        'h3-sm': ['20px', { lineHeight: '1.3', letterSpacing: '-0.015em' }],
+        'lead': ['19px', { lineHeight: '1.55' }],
+        'lead-sm': ['17px', { lineHeight: '1.55' }],
+        'label': ['13px', { lineHeight: '1.4', letterSpacing: '0.04em' }],
       },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(30px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideInLeft: {
-          '0%': { opacity: '0', transform: 'translateX(-30px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        pulseGlow: {
-          '0%, 100%': { boxShadow: '0 0 20px rgba(217, 255, 46, 0.15)' },
-          '50%': { boxShadow: '0 0 40px rgba(217, 255, 46, 0.3)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
+      maxWidth: {
+        container: '1200px',
+        prose: '560px',
+      },
+      transitionTimingFunction: {
+        out: 'cubic-bezier(0.23, 1, 0.32, 1)',
       },
     },
   },

@@ -1,35 +1,49 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+const SITE_URL = 'https://octantdigital.com.br'
+const TITLE = 'Octant Digital — Engenharia da performance'
+const DESCRIPTION
+  = 'Estratégia, mídia e tecnologia para transformar presença digital em crescimento mensurável. Mídia full funnel, dados, BI e automação comercial para marcas em expansão e negócios locais.'
+
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
 
-  modules: [
-    '@nuxtjs/tailwindcss',
-    '@nuxt/fonts',
-  ],
+  modules: ['@nuxtjs/tailwindcss', '@nuxt/fonts'],
+
+  components: [{ path: '~/components', pathPrefix: false }],
 
   fonts: {
     families: [
-      { name: 'Inter', provider: 'google', weights: [300, 400, 500, 600, 700, 800, 900] },
+      { name: 'Geist', provider: 'google', weights: [400, 500, 600] },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500] },
     ],
+    defaults: { fallbacks: { 'sans-serif': ['system-ui', 'Segoe UI', 'Arial'] } },
+  },
+
+  runtimeConfig: {
+    public: { siteUrl: SITE_URL },
   },
 
   app: {
     head: {
       htmlAttrs: { lang: 'pt-BR' },
-      title: 'Apyra Digital — Consultoria de Mídia Programática e Performance',
+      title: TITLE,
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Consultoria de Mídia Programática e Performance. Gestão estratégica, auditoria técnica e performance baseada em dados para escalar seu lucro.' },
-        { name: 'theme-color', content: '#0B0E14' },
-        { property: 'og:title', content: 'Apyra Digital — Consultoria de Mídia Programática e Performance' },
-        { property: 'og:description', content: 'Expertise de grande agência para escalar seu lucro. Gestão de tráfego, consultoria de marketing e auditoria de campanhas.' },
+        { name: 'description', content: DESCRIPTION },
+        { name: 'theme-color', content: '#0F1C24' },
+        { property: 'og:site_name', content: 'Octant Digital' },
+        { property: 'og:locale', content: 'pt_BR' },
         { property: 'og:type', content: 'website' },
-        { property: 'og:image', content: '/logo.png' },
+        { property: 'og:url', content: SITE_URL },
+        { property: 'og:title', content: TITLE },
+        { property: 'og:description', content: DESCRIPTION },
+        { name: 'twitter:card', content: 'summary_large_image' },
       ],
       link: [
-        { rel: 'icon', type: 'image/png', href: '/logo.png' },
+        { rel: 'canonical', href: SITE_URL },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       ],
     },
   },
