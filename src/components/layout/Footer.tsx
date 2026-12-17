@@ -1,40 +1,36 @@
-import Link from "next/link";
-import { FaInstagram, FaLinkedin, FaFacebook } from "react-icons/fa";
-import styles from "../../styles/Footer.module.css";
+import { BrandLogo } from "@/components/brand/BrandLogo";
+import { contact, nav } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className={styles.container}>
-        <div className={styles.top}>
-          <div className={styles.brand}>
-            <span className={styles.logo}>Octant<span className={styles.dot}>.</span></span>
-            <span className={styles.description}>
-               Transformando presença digital em performance real.
-            </span>
-          </div>
-          <div className={styles.links}>
-            <div className={styles.column}>
-              <h4 className={styles.title}>Empresa</h4>
-              <Link href="#sobre" className={styles.link}>Sobre</Link>
-              <Link href="#servicos" className={styles.link}>Serviços</Link>
-              <Link href="#diferenciais" className={styles.link}>Diferenciais</Link>
-            </div>
-            <div className={styles.column}>
-              <h4 className={styles.title}>Social</h4>
-              <div className={styles.socialRow}>
-                <a href="#" className={styles.socialLink} aria-label="Instagram"><FaInstagram size={22} /></a>
-                <a href="#" className={styles.socialLink} aria-label="LinkedIn"><FaLinkedin size={22} /></a>
-                <a href="#" className={styles.socialLink} aria-label="Facebook"><FaFacebook size={22} /></a>
-              </div>
-            </div>
-          </div>
+    <footer className="border-t border-line-dark bg-ink-deep">
+      <div className="container-x flex flex-wrap items-start justify-between gap-x-12 gap-y-8 py-12">
+        <div>
+          <BrandLogo size={24} />
+          <p className="mt-3 font-mono text-xs text-fog-400">Engenharia da performance</p>
         </div>
-        <div className={styles.bottom}>
-          <p className={styles.copyright}>
-            © {new Date().getFullYear()} Octant - Mídia Digital. Todos os direitos reservados.
+        <nav aria-label="Rodapé">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-fog-300">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a href={item.href} className="hover:text-paper">
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="text-sm text-fog-300">
+          <p>
+            <a href={`mailto:${contact.email}`} className="hover:text-paper">
+              {contact.email}
+            </a>
           </p>
+          <p className="mt-1">{contact.domain}</p>
         </div>
+      </div>
+      <div className="container-x border-t border-line-dark py-6">
+        <p className="text-xs text-fog-500">© {new Date().getFullYear()} Octant Digital. Todos os direitos reservados.</p>
       </div>
     </footer>
   );
