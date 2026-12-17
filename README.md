@@ -1,6 +1,6 @@
 # Octant Digital — site institucional
 
-Landing page da Octant Digital ([octantdigital.com.br](https://octantdigital.com.br)). Next.js 16 (App Router) + Tailwind CSS 4, deploy na Vercel.
+Landing page da Octant Digital ([octantdigital.com.br](https://www.octantdigital.com.br)). Next.js 16 (App Router) + Tailwind CSS 4, deploy na Vercel.
 
 - Design system e regras de layout e movimento: [DESIGN.md](DESIGN.md)
 - Conteúdo da página: `src/data/site.ts`

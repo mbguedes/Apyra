@@ -206,7 +206,7 @@ Uma oferta, um público em duas camadas, uma ação: **Agendar diagnóstico pelo
   - As seções são componentes de servidor. Só são de cliente `Header` (menu), `ContactForm`, `CookieConsent` e `Interactions` (reveal ao rolar + rastreamento de cliques via `data-track`).
 - **Gerados em código:** `opengraph-image.tsx` (1200×630), `apple-icon.tsx`, `icon.svg`, `robots.ts` e `sitemap.ts`.
 - **Contato:** o formulário não tem backend. Ele monta a mensagem e abre o WhatsApp para o visitante enviar. Para receber por e-mail, é preciso um provedor (ex.: Resend) e uma rota de API.
-- **Marca:** canonical em `https://octantdigital.com.br` e `theme-color` `#0F1C24`.
+- **Marca:** canonical em `https://www.octantdigital.com.br` (o domínio sem www redireciona para ele na Vercel) e `theme-color` `#0F1C24`.
 - **Medição** (o site precisa provar o que a empresa vende):
   - Eventos `cta_whatsapp_click` com a seção de origem (`cta_source`).
   - Consentimento LGPD no formato do Consent Mode (`consent_update` com `analytics_storage` / `ad_storage`).

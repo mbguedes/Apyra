@@ -2,7 +2,7 @@
 // e Guia Octant AI Media Manager (seção 7). Ver DESIGN.md §8.
 // Regra: nada de números, depoimentos, prazos ou preços que não existam de fato.
 
-export const SITE_URL = "https://octantdigital.com.br";
+export const SITE_URL = "https://www.octantdigital.com.br";
 export const SITE_TITLE = "Octant Digital — Engenharia da performance";
 export const SITE_DESCRIPTION =
   "Estratégia, mídia e tecnologia para transformar presença digital em crescimento mensurável. Mídia full funnel, dados, BI e automação comercial para marcas em expansão e negócios locais.";
@@ -17,7 +17,7 @@ export const contact = {
   whatsappUrl: whatsappUrl(),
   phoneLabel: "(11) 94996-8105",
   phoneE164: "+5511949968105",
-  email: "contato@octantdigital.com.br",
+  email: "stefan@octantdigital.com.br",
   domain: "octantdigital.com.br",
 };
 
